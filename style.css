@@ -1484,7 +1484,8 @@ body.loaded{
 
     grid-template-columns:220px 1fr;
 
-    gap:60px;
+    column-gap:60px;
+    row-gap:35px;
 
     margin-top:55px;
 
@@ -1495,21 +1496,15 @@ body.loaded{
   TIMELINE
 =========================================*/
 
-.timeline{
+.timeline,
+.experience-cards{
 
-    position:relative;
-
-    padding-left:25px;
-
-    display:flex;
-
-    flex-direction:column;
-
-    justify-content:flex-start;
+    display:contents;
 
 }
 
-.timeline::before{
+/* Timeline line (drawn on the wrapper, since .timeline has display:contents) */
+.experience-wrapper::before{
 
     content:"";
 
@@ -1533,58 +1528,36 @@ body.loaded{
 
 }
 
+/* Each timeline item sits in the same grid row as its card */
 .timeline-item{
 
     position:relative;
 
-    padding-top:4px;
+    grid-column:1;
+
+    padding-left:25px;
+    padding-top:44px;   /* lines the date up with the card title (card padding is 38px) */
 
 }
 
-/*=========================================
-  INDIVIDUAL TIMELINE SPACING
-=========================================*/
+.experience-card{
 
-/* Enshored */
-.timeline-item:nth-child(1){
-
-    min-height:460px;
+    grid-column:2;
 
 }
 
-/* Freelance */
-.timeline-item:nth-child(2){
-
-    min-height:400px;
-
-}
-
-/* Internship */
-.timeline-item:nth-child(3){
-
-    min-height:400px;
-
-}
-
-/* Education */
-.timeline-item:nth-child(4){
-
-    min-height:0;
-
-}
-
-.timeline-item:last-child{
-
-    margin-bottom:0;
-
-}
+.timeline-item:nth-child(1), .experience-card:nth-child(1){ grid-row:1; }
+.timeline-item:nth-child(2), .experience-card:nth-child(2){ grid-row:2; }
+.timeline-item:nth-child(3), .experience-card:nth-child(3){ grid-row:3; }
+.timeline-item:nth-child(4), .experience-card:nth-child(4){ grid-row:4; }
+.timeline-item:nth-child(5), .experience-card:nth-child(5){ grid-row:5; }
 
 .timeline-dot{
 
     position:absolute;
 
-    left:-20px;
-    top:4px;
+    left:5px;
+    top:44px;
 
     width:18px;
     height:18px;
@@ -1626,15 +1599,8 @@ body.loaded{
   EXPERIENCE CARDS
 =========================================*/
 
-.experience-cards{
-
-    display:flex;
-
-    flex-direction:column;
-
-    gap:35px;
-
-}
+/* .experience-cards uses display:contents (see timeline section) so each card
+   shares a grid row with its timeline date. Spacing comes from the wrapper's row-gap. */
 
 .experience-card{
 
@@ -1954,6 +1920,38 @@ body.loaded{
 
         grid-template-columns:1fr;
 
+        row-gap:60px;
+
+    }
+
+    .experience-wrapper::before{
+
+        display:none;
+
+    }
+
+    .timeline-item,
+    .experience-card{
+
+        grid-column:auto;
+        grid-row:auto !important;
+
+    }
+
+    .timeline-item{
+
+        padding:0;
+
+    }
+
+    .experience-cards{
+
+        display:flex;
+
+        flex-direction:column;
+
+        gap:35px;
+
     }
 
     .timeline{
@@ -1985,6 +1983,7 @@ body.loaded{
         position:relative;
 
         left:auto;
+        top:auto;
 
         margin:18px auto 0;
 
